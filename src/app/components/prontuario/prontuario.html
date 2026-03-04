@@ -1,0 +1,61 @@
+<div class="atendimento-container">
+  <div class="main-content">
+    <mat-card>
+    <mat-card-header>
+      <button mat-icon-button (click) ="voltar()" matTooltip="Voltar para Área Médica" class="btn-voltar">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-text">
+        <mat-card-title>Atendimento Clínico: {{ nomePaciente() }}</mat-card-title>
+        <mat-card-subtitle>Registro de nova consulta</mat-card-subtitle>
+      </div>
+    </mat-card-header>
+
+      <mat-card-content [formGroup]="form">
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Anamnese e Exame Físico</mat-label>
+            <textarea matInput rows="10" formControlName="anamnese" placeholder="Descreva os sintomas, histórico e observações..."></textarea>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Prescrição Médica</mat-label>
+            <textarea matInput rows="6" formControlName="prescricao" placeholder="Medicamentos, dosagem e orientações..."></textarea>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-button (click)="form.reset()">Limpar</button>
+        <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="salvar()">
+          Finalizar Atendimento
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div class="history-sidebar">
+    <h3>Histórico do Paciente</h3>
+    <mat-divider></mat-divider>
+
+    <div class="scroll-history">
+      @if (historico().length === 0) {
+        <p class="empty-msg">Nenhuma consulta anterior encontrada.</p>
+      }
+
+      @for (item of historico(); track item.id) {
+        <mat-expansion-panel class="history-item">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{ item.dataHora | date: 'dd/MM/yyyy' }}
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <p><strong>Anamnese:</strong> {{ item.anamnese }}</p>
+          <mat-divider></mat-divider>
+          <p><strong>Prescrição:</strong> {{ item.prescricao }}</p>
+        </mat-expansion-panel>
+      }
+    </div>
+  </div>
+</div>

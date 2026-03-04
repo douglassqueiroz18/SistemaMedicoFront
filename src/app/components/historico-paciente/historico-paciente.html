@@ -1,0 +1,59 @@
+<div class="historico-container">
+  <mat-card class="header-card">
+    <mat-card-header>
+      <button mat-icon-button (click)="voltar()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-info">
+        <mat-card-title>Histórico Clínico Completo</mat-card-title>
+        @if (paciente()) {
+          <mat-card-subtitle>
+            Paciente: <strong>{{ paciente().nome }}</strong> | CPF: {{ paciente().cpf }}
+          </mat-card-subtitle>
+        }
+      </div>
+      <span class="spacer"></span>
+    </mat-card-header>
+  </mat-card>
+
+  @if (carregando()) {
+    <div class="loading-state">Carregando histórico...</div>
+  } @else if (paciente()?.prontuarios?.length > 0) {
+
+    <div class="timeline">
+      @for (p of paciente().prontuarios; track p.id) {
+        <mat-card class="atendimento-item">
+          <div class="date-badge">
+            <span class="day">{{ p.dataHora | date: 'dd' }}</span>
+            <span class="month">{{ p.dataHora | date: 'MMM/yy' }}</span>
+          </div>
+
+          <div class="atendimento-content">
+            <div class="atendimento-header">
+              <span class="hora"><mat-icon>schedule</mat-icon> {{ p.dataHora | date: 'HH:mm' }}</span>
+              <span class="tipo">Consulta de Rotina</span>
+            </div>
+
+            <div class="sessao">
+              <h5><mat-icon>psychology</mat-icon> Anamnese e Exame Físico</h5>
+              <p>{{ p.anamnese }}</p>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <div class="sessao">
+              <h5><mat-icon>description</mat-icon> Prescrição / Conduta</h5>
+              <p class="prescricao-text">{{ p.prescricao }}</p>
+            </div>
+          </div>
+        </mat-card>
+      }
+    </div>
+
+  } @else {
+    <mat-card class="empty-card">
+      <mat-icon>folder_open</mat-icon>
+      <p>Nenhum registro encontrado para este paciente.</p>
+    </mat-card>
+  }
+</div>

@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>Novo Paciente</h2>
+<mat-dialog-content [formGroup]="form">
+  <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 10px;">
+    <mat-form-field appearance="outline">
+      <mat-label>Nome Completo</mat-label>
+      <input matInput formControlName="nome" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>CPF</mat-label>
+      <input matInput formControlName="cpf" mask="000.000.000-00" placeholder="000.000.000-00">
+    </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Telefone</mat-label>
+    <input matInput formControlName="telefone" mask="(00) 0000-0000||(00) 00000-0000">
+  </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Convênio</mat-label>
+      <input matInput formControlName="convenio">
+    </mat-form-field>
+  </div>
+  <mat-form-field appearance="outline">
+    <mat-label>Data de Nascimento</mat-label>
+    <input matInput formControlName="dataNascimento" mask="00/00/0000" placeholder="__/__/____">
+  </mat-form-field>
+  </mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-flat-button color="primary" (click)="salvar()" [disabled]="form.invalid">Salvar</button>
+</mat-dialog-actions>

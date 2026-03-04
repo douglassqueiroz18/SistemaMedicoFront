@@ -1,0 +1,73 @@
+<div class="agendamento-container">
+  <div class="layout-grid">
+
+    <mat-card class="calendar-card">
+      <mat-card-header>
+        <mat-card-title>Agenda Anual</mat-card-title>
+        <mat-card-subtitle>Selecione um dia livre (Verde)</mat-card-subtitle>
+      </mat-card-header>
+      <mat-calendar
+        [selected]="dataSelecionada"
+        [minDate]="minDate"
+        (selectedChange)="onSelect($event)"
+        [dateClass]="dateClass">
+      </mat-calendar>
+      <mat-card class="calendar-card" ngSkipHydration></mat-card>
+      <div class="legenda">
+        <span class="item"><span class="box livre"></span> Livre</span>
+        <span class="item"><span class="box ocupado"></span> Ocupado</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="form-card">
+      <mat-card-header>
+        <mat-card-title>Confirmar para: {{ nomePaciente() }}</mat-card-title>
+        <mat-card-subtitle>Data: {{ dataSelecionada | date:'dd/MM/yyyy' }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+      <div class="form-grid">
+        <mat-label>Horários para o dia selecionado:</mat-label>
+        <div class="grade-horarios">
+  @for (item of horariosDisponiveis(); track item.hora) {
+    <button mat-stroked-button
+      type="button"
+      [class.botao-ocupado]="item.ocupado"
+      [class.botao-selecionado]="horaSelecionada === item.hora"
+      (click)="selecionarHorario(item)">
+      {{ item.hora }}
+      @if (item.ocupado) {
+        <mat-icon style="font-size: 18px; margin-left: 4px;">visibility</mat-icon>
+      }
+    </button>
+  } @empty {
+    <p>Nenhum horário disponível para esta data.</p>
+  }
+</div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>
+            {{ verificarSeOcupado() ? 'Detalhes do Agendamento' : 'Observações para novo agendamento' }}
+          </mat-label>
+          <textarea matInput rows="4"
+                    [(ngModel)]="observacao"
+                    [readonly]="verificarSeOcupado()"></textarea>
+          @if (verificarSeOcupado()) {
+            <mat-hint>Modo apenas leitura para horários ocupados.</mat-hint>
+          }
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-button (click)="voltar()">CANCELAR</button>
+<button mat-flat-button color="primary"
+  [disabled]="!dataSelecionada || !horaSelecionada || verificarSeOcupado()"
+  (click)="salvarAgendamento()">
+  AGENDAR NESTA DATA
+</button>
+      </mat-card-actions>
+    </mat-card>
+
+  </div>
+</div>

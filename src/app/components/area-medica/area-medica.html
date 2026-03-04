@@ -1,0 +1,53 @@
+<div class="container-medico">
+  <mat-card class="search-card">
+    <mat-card-header>
+      <mat-card-title>Portal do Médico</mat-card-title>
+      <mat-card-subtitle>Identifique o paciente para iniciar</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="search-box">
+        <mat-form-field appearance="outline">
+          <mat-label>CPF do Paciente</mat-label>
+          <input matInput [(ngModel)]="cpfBusca" placeholder="000.000.000-00">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        <button mat-flat-button color="primary" (click)="buscarPaciente()">
+          Consultar
+        </button>
+      </div>
+      @if (erro()) { <p class="error-msg">{{ erro() }}</p> }
+    </mat-card-content>
+  </mat-card>
+
+  @if (pacienteEncontrado()) {
+    <div class="actions-grid">
+      <mat-card class="info-paciente">
+        <h3>Paciente: {{ pacienteEncontrado().nome }}</h3>
+        <p>CPF: {{ pacienteEncontrado().cpf }} | Convênio: {{ pacienteEncontrado().convenio }}</p>
+      </mat-card>
+
+      <div class="buttons-container">
+        <button mat-raised-button class="btn-action" (click)="navegar('prontuario')">
+          <mat-icon>edit_note</mat-icon>
+          Nova Anamnese / Atendimento
+        </button>
+
+        <button mat-raised-button class="btn-action" (click)="navegar('historico-paciente')">
+          <mat-icon>history</mat-icon>
+          Histórico de Consultas
+        </button>
+
+        <button mat-raised-button class="btn-action btn-agendar" (click)="navegar('agendamento-paciente')">
+          <mat-icon>calendar_month</mat-icon>
+          Agendar Nova Consulta / Retorno
+        </button>
+
+        <button mat-raised-button color="warn" class="btn-action" (click)="limparSessao()">
+          <mat-icon>close</mat-icon>
+          Encerrar Sessão do Paciente
+        </button>
+      </div>
+    </div>
+  }
+</div>

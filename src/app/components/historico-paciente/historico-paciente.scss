@@ -1,0 +1,110 @@
+.historico-container {
+  padding: 15px; // Reduzido para telas menores
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+
+  .header-card {
+    margin-bottom: 20px;
+    mat-card-header {
+      flex-wrap: wrap; // Permite que o botão imprimir pule linha se faltar espaço
+      gap: 10px;
+    }
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-left: 2px solid #e0e0e0;
+    margin-left: 100px; // Espaço reservado para o badge lateral em desktop
+    padding-left: 30px;
+    position: relative;
+  }
+
+  .atendimento-item {
+    position: relative;
+    overflow: visible;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -41px;
+      top: 25px;
+      width: 20px;
+      height: 20px;
+      background: #1e88e5;
+      border-radius: 50%;
+      border: 4px solid white;
+      z-index: 2;
+    }
+
+    .date-badge {
+      position: absolute;
+      left: -125px; // Ajustado para não sumir
+      top: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 80px;
+
+      .day { font-size: 1.4rem; font-weight: bold; color: #1e88e5; }
+      .month { font-size: 0.75rem; text-transform: uppercase; color: #777; }
+    }
+  }
+}
+@media (max-width: 800px) {
+  .historico-container {
+    padding: 10px;
+
+    .timeline {
+      margin-left: 15px; // Remove o recuo grande
+      padding-left: 20px;
+    }
+
+    .atendimento-item {
+      &::before {
+        left: -31px; // Ajusta a bolinha na linha
+        width: 16px;
+        height: 16px;
+      }
+
+      .date-badge {
+        position: static; // Traz a data para dentro do fluxo do card
+        flex-direction: row; // Data fica na horizontal
+        width: 100%;
+        gap: 8px;
+        margin-bottom: 10px;
+        justify-content: flex-start;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+
+        .day { font-size: 1.1rem; }
+        .month { font-size: 0.9rem; }
+      }
+    }
+  }
+}
+.empty-card {
+  text-align: center;
+  padding: 50px;
+  color: #999;
+  mat-icon { font-size: 48px; width: 48px; height: 48px; margin-bottom: 10px; }
+}
+
+@media print {
+  .btn-print, .btn-voltar, mat-icon-button { display: none !important; }
+  .historico-container { background: white; padding: 0; }
+  .atendimento-item { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 20px; }
+  .timeline { border: none; margin: 0; padding: 0; }
+  .date-badge { position: static; flex-direction: row; gap: 10px; margin-bottom: 10px; }
+}
+@media (max-width: 500px) {
+  .header-info {
+    max-width: 200px; // Evita que o nome do paciente quebre o layout
+    mat-card-title { font-size: 1.1rem; }
+  }
+
+  .btn-print { display: none; } // Geralmente não se imprime de celular
+}
