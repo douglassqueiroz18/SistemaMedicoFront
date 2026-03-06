@@ -45,28 +45,37 @@
   }
 </div>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>
-            {{ verificarSeOcupado() ? 'Detalhes do Agendamento' : 'Observações para novo agendamento' }}
-          </mat-label>
-          <textarea matInput rows="4"
-                    [(ngModel)]="observacao"
-                    [readonly]="verificarSeOcupado()"></textarea>
-          @if (verificarSeOcupado()) {
-            <mat-hint>Modo apenas leitura para horários ocupados.</mat-hint>
-          }
-        </mat-form-field>
-      </div>
-    </mat-card-content>
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>
+    {{ isOcupado() ? 'Detalhes do Agendamento' : 'Observações para novo agendamento' }}
+  </mat-label>
 
-      <mat-card-actions align="end">
-        <button mat-button (click)="voltar()">CANCELAR</button>
-<button mat-flat-button color="primary"
-  [disabled]="!dataSelecionada || !horaSelecionada || verificarSeOcupado()"
-  (click)="salvarAgendamento()">
-  AGENDAR NESTA DATA
-</button>
-      </mat-card-actions>
+  <textarea matInput rows="4"
+            [(ngModel)]="observacao"
+            [readonly]="isOcupado()"></textarea>
+
+  @if (isOcupado()) {
+    <mat-hint>Modo apenas leitura para horários ocupados.</mat-hint>
+  }
+</mat-form-field>
+</div>
+</mat-card-content>
+
+    <mat-card-actions align="end">
+  <button mat-button (click)="voltar()">VOLTAR</button>
+
+  @if (isOcupado() && agendamentoSelecionadoId) {
+    <button mat-flat-button color="warn" (click)="cancelarAtendimento()">
+      <mat-icon>cancel</mat-icon> CANCELAR HORÁRIO
+    </button>
+  }
+
+  <button mat-flat-button color="primary"
+    [disabled]="!dataSelecionada || !horaSelecionada || isOcupado()"
+    (click)="salvarAgendamento()">
+    AGENDAR NESTA DATA
+  </button>
+</mat-card-actions>
     </mat-card>
 
   </div>

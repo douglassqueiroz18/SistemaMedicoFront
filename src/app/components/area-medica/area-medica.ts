@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,6 +7,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { PacienteService } from '../../services/paciente.service';
+import { MatDialog } from '@angular/material/dialog';
+import { ErrorDialog } from '../error-dialogo';
 
 @Component({
   selector: 'app-area-medica',
@@ -25,12 +27,32 @@ import { PacienteService } from '../../services/paciente.service';
 export class AreaMedica implements OnInit {
   private router = inject(Router);
   private pacienteService = inject(PacienteService);
-
+  private dialog = inject(MatDialog);
+  private location = inject(Location);
   cpfBusca = '';
   pacienteEncontrado = signal<any>(null);
   erro = signal('');
 
   ngOnInit() {
+    const user = JSON.parse(localStorage.getItem('user_clinica') || '{}');
+    const perfil = user.perfil;
+    if (perfil !== 'ROLE_ADMIN' && perfil !== 'ROLE_MEDICO') {
+      // USANDO O DIALOG BONITINHO
+      const dialogRef = this.dialog.open(ErrorDialog, {
+        width: '400px',
+        data: {
+          nome: user.nome || 'Usuário',
+          mensagem: 'Acesso negado! Esta área é exclusiva para Médicos ou Administradores.'
+        }
+      });
+
+      // Redireciona assim que o usuário fechar o modal ou após um tempo
+      dialogRef.afterClosed().subscribe(() => {
+        this.router.navigate(['/home']);
+      });
+
+      return;
+    }
     const cpfSalvo = sessionStorage.getItem('ultimoCpfBuscado');
     if (cpfSalvo) {
       this.cpfBusca = cpfSalvo;
@@ -64,4 +86,7 @@ export class AreaMedica implements OnInit {
   this.cpfBusca = '';
   sessionStorage.removeItem('ultimoCpfBuscado');
 }
+voltar(): void {
+    this.location.back();
+  }
 }

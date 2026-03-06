@@ -1,0 +1,63 @@
+<div class="container-assistente">
+  <button mat-icon-button (click)="voltar()" type="button" class="back-button" matTooltip="Voltar ao Dashboard">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <div class="header-actions">
+    <h1>Painel de Recepção</h1>
+    <button mat-raised-button color="primary" (click)="irParaGestao()">
+      <mat-icon>add</mat-icon> Novo Paciente
+    </button>
+  </div>
+
+  <div class="busca-container">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Buscar paciente por nome</mat-label>
+      <input matInput [(ngModel)]="filtroNome" (keyup.enter)="buscarPacientes()">
+      <button mat-icon-button matSuffix (click)="buscarPacientes()">
+        <mat-icon>search</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="carregando" class="spinner-container">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+
+  <table mat-table [dataSource]="pacientes" class="mat-elevation-z2" *ngIf="!carregando && pacientes.length > 0">
+
+    <ng-container matColumnDef="nome">
+      <th mat-header-cell *matHeaderCellDef> Nome </th>
+      <td mat-cell *matCellDef="let p"> {{p.nome}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="cpf">
+      <th mat-header-cell *matHeaderCellDef> CPF </th>
+      <td mat-cell *matCellDef="let p"> {{p.cpf}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="telefone">
+      <th mat-header-cell *matHeaderCellDef> Telefone </th>
+      <td mat-cell *matCellDef="let p"> {{p.telefone}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="acoes">
+      <th mat-header-cell *matHeaderCellDef> Ações </th>
+      <td mat-cell *matCellDef="let p">
+        <button mat-icon-button color="accent" (click)="agendar(p.id)" title="Agendar">
+          <mat-icon>calendar_today</mat-icon>
+        </button>
+        <button mat-icon-button color="primary" [routerLink]="['/gestao-paciente']" title="Editar">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div class="empty-state" *ngIf="!carregando && pacientes.length === 0">
+    <mat-icon>person_off</mat-icon>
+    <p>Nenhum paciente encontrado.</p>
+  </div>
+</div>

@@ -1,4 +1,4 @@
-import { CommonModule } from "@angular/common";
+import { CommonModule, Location } from "@angular/common";
 import { Component, inject, OnInit, signal } from "@angular/core";
 import { MatTableModule } from "@angular/material/table";
 import { MatButtonModule } from "@angular/material/button";
@@ -7,18 +7,17 @@ import { MatInputModule } from "@angular/material/input";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { PacienteService } from "../../services/paciente.service";
-import { MatDialog } from "@angular/material/dialog";
+import { MatDialog, MatDialogModule } from "@angular/material/dialog";
 import { ModalCadastroPaciente } from "../modal-cadastro-paciente/modal-cadastro-paciente";
 import { NgxMaskDirective, NgxMaskPipe } from "ngx-mask";
+import { ConfirmDialog } from "../confirme-dialogo";
+import { MatTooltipModule } from "@angular/material/tooltip";
+import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
+import { Paciente } from "../../models/paciente.model";
+import { ErrorDialog } from "../error-dialogo";
 
 // Interface para bater com o seu Model Java
-export interface Paciente {
-  id: number;
-  nome: string;
-  cpf: string;
-  telefone: string;
-  convenio: string;
-}
+
 
 @Component({
   selector: 'app-paciente-gestao',
@@ -30,6 +29,9 @@ export interface Paciente {
     MatIconModule,
     MatInputModule,
     MatFormFieldModule,
+    MatTooltipModule,
+    MatSnackBarModule,
+    MatDialogModule,
     FormsModule,
     NgxMaskPipe,
     ReactiveFormsModule
@@ -42,6 +44,8 @@ export class PacienteGestao implements OnInit {
   pacientes = signal<Paciente[]>([]);
   private readonly pacienteService = inject(PacienteService);
   private dialog = inject(MatDialog);
+  private readonly snackBar = inject(MatSnackBar);
+  private location = inject(Location);
   carregando = signal(false);
   filtro = signal('');
 
@@ -73,24 +77,59 @@ export class PacienteGestao implements OnInit {
   }
 
   // Método para deletar (Exemplo de ação)
-  excluirPaciente(id: number) {
-    if (confirm('Tem certeza que deseja excluir este paciente?')) {
-      this.pacienteService.deletar(id).subscribe(() => {
-        this.carregarPacientes(); // Recarrega a lista após deletar
+  excluirPaciente(paciente: Paciente) {
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      width: '350px',
+      data: { nome: paciente.nome }
+    });
+
+    dialogRef.afterClosed().subscribe(confirmado => {
+      if (confirmado) {
+        this.pacienteService.deletar(paciente.id).subscribe({
+          next: () => {
+            this.carregarPacientes();
+            this.snackBar.open('Paciente excluído com sucesso!', 'Fechar', {
+              duration: 3000,
+              panelClass: ['success-snackbar']
+            });
+          },
+          error: (err) => {
+          // Se for erro de vínculo (409 ou 500 com restrição de chave estrangeira)
+          if (err.status === 409 || err.status === 500) {
+            this.dialog.open(ErrorDialog, {
+              width: '400px',
+              data: {
+                nome: paciente.nome,
+                mensagem: 'Não é possível excluir este paciente pois ele possui agendamentos ou prontuários vinculados ao histórico da clínica.'
+              }
+            });
+          } else {
+            // Erro genérico para outros problemas (ex: queda de conexão)
+            this.snackBar.open('Erro inesperado ao tentar excluir.', 'Fechar', {
+              duration: 3000
+            });
+          }
+          console.error('Erro ao deletar:', err);
+        }
       });
-    }
+      }
+    });
   }
 
 
-  abrirCadastro() {
-  const dialogRef = this.dialog.open(ModalCadastroPaciente, {
-    width: '400px'
-  });
+  abrirCadastro(paciente?: Paciente) {
+    const dialogRef = this.dialog.open(ModalCadastroPaciente, {
+      width: '400px',
+      data: paciente ? { ...paciente } : null // Passa o clone do objeto ou null
+    });
 
-  dialogRef.afterClosed().subscribe(result => {
-    if (result) {
-      this.carregarPacientes(); // Recarrega a lista se algo foi salvo
-    }
-  });
-}
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.carregarPacientes();
+      }
+    });
+  }
+  voltar(): void {
+    this.location.back();
+  }
 }

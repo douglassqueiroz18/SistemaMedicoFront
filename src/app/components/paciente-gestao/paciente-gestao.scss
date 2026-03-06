@@ -225,6 +225,22 @@ $border-color: #e2e8f0;
       padding: 1.5rem;
       font-size: 1rem;
     }
+    .header-with-back {
+    display: flex;
+    align-items: flex-start; // Alinha por cima para o subtítulo ficar abaixo
+    gap: 8px;
+
+    .back-button {
+      margin-left: -12px; // Puxa um pouco para a esquerda para alinhar o texto com a margem
+      margin-top: 4px;    // Ajuste fino para alinhar com o centro do H1
+      color: #666;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        color: var(--primary-color); // Se você tiver variável, ou use #3f51b5
+      }
+    }
+  }
   }
 }
 

@@ -1,1 +1,31 @@
-<p>home works!</p>
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Bem-vindo à Clínica Médica</h1>
+    <button mat-icon-button (click)="logout()" title="Sair">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </header>
+
+  <div class="grid-menu">
+    @for (item of menuItems; track item.title) {
+      @if (temAcesso(item.roles)) {
+        <mat-card class="menu-card" (click)="navegar(item.route)">
+          <mat-card-header>
+            <div mat-card-avatar class="icon-circle" [style.background-color]="item.color">
+              <mat-icon>{{ item.icon }}</mat-icon>
+            </div>
+            <mat-card-title>{{ item.title }}</mat-card-title>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p>{{ item.description }}</p>
+          </mat-card-content>
+
+          <mat-card-actions align="end">
+            <button mat-button color="primary">ACESSAR</button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    }
+  </div>
+</div>

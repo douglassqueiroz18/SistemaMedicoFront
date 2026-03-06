@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Paciente } from '../components/paciente-gestao/paciente-gestao'; // Ajuste o path se necessário
+import { Paciente } from '../models/paciente.model';
 
 @Injectable({
   providedIn: 'root'

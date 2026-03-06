@@ -5,6 +5,26 @@
 
   .search-card {
     margin-bottom: 2rem;
+    border-radius: 12px;
+    mat-card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+
+      // Estilo do botão voltar que inserimos
+      .back-button {
+        margin-left: -12px; // Ajuste para alinhar o ícone visualmente
+        margin-right: 12px;
+        color: #666;
+
+        &:hover {
+          color: #1976d2;
+          background-color: rgba(25, 118, 210, 0.04);
+        }
+      }
+
+      .mat-card-header-text { margin: 0; } // Remove margem padrão do Material
+    }
     .search-box {
       display: flex;
       gap: 1rem;

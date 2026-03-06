@@ -47,7 +47,7 @@ export class Prontuario implements OnInit {
   });
 
   ngOnInit() {
-    // Pega o ID do paciente vindo da rota
+
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.pacienteId = +id;

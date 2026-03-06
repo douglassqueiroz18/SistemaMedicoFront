@@ -1,0 +1,50 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <div mat-card-avatar class="login-icon">
+        <mat-icon color="primary">lock</mat-icon>
+      </div>
+      <mat-card-title>Acesso ao Sistema</mat-card-title>
+      <mat-card-subtitle>Clínica Médica</mat-card-subtitle>
+    </mat-card-header>
+
+    <form (ngSubmit)="onSubmit()">
+      <mat-card-content>
+        <div class="form-grid">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Usuário</mat-label>
+            <input matInput
+                   [(ngModel)]="username"
+                   name="username"
+                   placeholder="Digite seu login"
+                   required>
+            <mat-icon matSuffix>person</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Senha</mat-label>
+            <input matInput
+                   [type]="hidePassword() ? 'password' : 'text'"
+                   [(ngModel)]="password"
+                   name="password"
+                   required>
+            <button mat-icon-button matSuffix
+                    type="button"
+                    (click)="hidePassword.set(!hidePassword())"
+                    [attr.aria-label]="'Esconder senha'">
+              <mat-icon>{{hidePassword() ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-flat-button color="primary"
+                type="submit"
+                [disabled]="loading()">
+          {{ loading() ? 'AUTENTICANDO...' : 'ENTRAR' }}
+        </button>
+      </mat-card-actions>
+    </form>
+  </mat-card>
+</div>
